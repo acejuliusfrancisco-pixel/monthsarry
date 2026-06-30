@@ -1,0 +1,408 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    overflow-x:hidden;
+    color:white;
+    background:linear-gradient(180deg,#1b0625,#3d0c4d,#ff8ab3);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes glowPulse{
+    0%{
+        text-shadow:0 0 10px #ff4f8b;
+    }
+    50%{
+        text-shadow:0 0 25px #ff4f8b, 0 0 60px #ff2d75;
+    }
+    100%{
+        text-shadow:0 0 10px #ff4f8b;
+    }
+}
+
+section{
+    text-align:center;
+    padding:80px 20px;
+}
+
+h2{
+    font-size:40px;
+    margin-bottom:10px;
+    text-shadow:0 0 15px rgba(255,192,203,.8);
+}
+
+/* ===========================
+   INTRO
+=========================== */
+
+#intro{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:radial-gradient(circle,#ff4f8b,#000);
+}
+
+.fade{
+    animation:fadeIn 2s ease;
+}
+
+.fade2{
+    animation:fadeIn 3s ease;
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#ffd6e7,#fff);
+}
+
+.glow{
+    font-size:55px;
+    color:#ff4f8b;
+    text-shadow:0 0 15px #ff4f8b, 0 0 35px #ff2d75;
+    animation:heartbeat 1.8s infinite, glowPulse 3s ease-in-out infinite;
+}
+
+.sub{
+    color:#555;
+    font-size:20px;
+}
+
+/* ===========================
+   STORY CARDS
+=========================== */
+
+.card{
+    max-width:750px;
+    margin:30px auto;
+    background:white;
+    color:#444;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    opacity:0;
+    transform:translateY(50px);
+    transition:.8s;
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===========================
+   POLAROID GALLERY
+=========================== */
+
+.polaroid-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.polaroid{
+    width:240px;
+    background:white;
+    padding:12px;
+    border-radius:10px;
+    transform:rotate(-2deg);
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,.35);
+}
+
+.polaroid:hover{
+    transform:scale(1.05) rotate(0deg);
+}
+
+.polaroid img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.photo-note{
+    margin-top:12px;
+    font-size:14px;
+    color:#444;
+    line-height:1.6;
+    font-family:"Comic Sans MS", cursive;
+    text-align:center;
+}
+
+/* ===========================
+   LOVE REASONS
+=========================== */
+
+.love-section{
+    text-align:center;
+}
+
+.love-note{
+    max-width:650px;
+    margin:30px auto;
+    padding:30px;
+    background:rgba(255,255,255,.95);
+    color:#ff4f8b;
+    border-radius:25px;
+    font-size:22px;
+    line-height:1.6;
+    font-weight:bold;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.love-note.show{
+    animation:pop .5s;
+}
+
+@keyframes pop{
+    0%{
+        transform:scale(.8);
+        opacity:0;
+    }
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ===========================
+   ENVELOPE
+=========================== */
+
+.envelope{
+    font-size:90px;
+    cursor:pointer;
+    transition:.3s;
+    display:inline-block;
+}
+
+.envelope:hover{
+    transform:scale(1.1) rotate(-5deg);
+}
+
+/* ===========================
+   LETTER
+=========================== */
+
+#letterBox{
+    display:none;
+    max-width:700px;
+    margin:30px auto;
+    background:#fffaf5;
+    color:#444;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+    font-size:19px;
+    line-height:1.8;
+    font-family:Georgia, serif;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+button{
+    margin-top:20px;
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4f8b;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff2d75;
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(255,79,139,.4);
+}
+
+/* ===========================
+   MUSIC
+=========================== */
+
+audio{
+    display:none;
+}
+
+#musicBtn{
+    background:#ff4f8b;
+    color:white;
+}
+
+/* ===========================
+   IMAGE POPUP
+=========================== */
+
+#popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+#popup img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,255,255,.3);
+}
+
+/* ===========================
+   FINAL SCREEN
+=========================== */
+#finalScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at top,#ff4f8b,#1b0625,#000);
+    color:white;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+    z-index:2000;
+    animation:zoom 1s ease;
+    overflow:hidden;
+}
+
+/* glowing heart behind text */
+#finalScreen::before{
+    content:"❤️";
+    position:absolute;
+    font-size:300px;
+    opacity:0.08;
+    animation:floatHeart 4s ease-in-out infinite;
+}
+
+/* main title */
+#finalScreen h1{
+    font-size:80px;
+    margin-bottom:20px;
+    text-shadow:0 0 25px #ff4f8b, 0 0 60px #ff2d75;
+    animation:pulse 1.5s infinite;
+}
+
+/* message */
+#finalScreen p{
+    max-width:700px;
+    font-size:22px;
+    line-height:1.8;
+    opacity:0;
+    animation:fadeUp 2s forwards 0.5s;
+}
+
+/* floating hearts */
+.final-heart{
+    position:absolute;
+    font-size:20px;
+    animation:rise 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes rise{
+    0%{transform:translateY(0); opacity:1;}
+    100%{transform:translateY(-500px); opacity:0;}
+}
+
+@keyframes floatHeart{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+.heart{
+    position:fixed;
+    font-size:22px;
+    pointer-events:none;
+    animation:floatUp 5s linear forwards;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-900px);
+        opacity:0;
+    }
+}
